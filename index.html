@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Catch the Hearts ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body{
+            margin:0;
+            overflow:hidden;
+            font-family:Arial,sans-serif;
+            text-align:center;
+            background:#ffe6f0;
+        }
+
+        h1{
+            margin-top:20px;
+        }
+
+        #score{
+            font-size:24px;
+            font-weight:bold;
+        }
+
+        .heart{
+            position:absolute;
+            font-size:35px;
+            cursor:pointer;
+            user-select:none;
+        }
+
+        #message{
+            display:none;
+            margin-top:100px;
+            font-size:28px;
+            padding:20px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Catch 10 Hearts to Unlock a Secret ❤️</h1>
+<div id="score">Score: 0/10</div>
+
+<div id="message">
+    ❤️ Congratulations ❤️
+    <br><br>
+    You unlocked my secret message!
+</div>
+
+<script>
+let score = 0;
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * (window.innerWidth -
